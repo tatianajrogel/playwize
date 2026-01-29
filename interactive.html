@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/x-icon" href="Playwize - Kids Education HTML Template Preview - ThemeForest_files/logo.png">
+    <title>Interactive Playground - Playwize</title>
+</head>
+<body>
+    <header id="header" class="site-header">
+        <div class="r-container">
+            <nav class="navbar">
+                <a class="logo" href="index.html">
+                    <img src="Playwize - Kids Education HTML Template Preview - ThemeForest_files/logo.png" alt="Playwize" class="img-fluid">
+                </a>
+                <button class="nav-toggle" type="button" aria-label="Toggle menu" id="navToggle">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-collapse" id="navbarNav">
+                    <ul class="navbar-nav">
+                        <li><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="dropdown">
+                            <a class="nav-link" href="about.html">About</a>
+                            <ul class="dropdown-menu">
+                                <li><a href="about.html">About Us</a></li>
+                                <li><a href="courses.html">Courses</a></li>
+                            </ul>
+                        </li>
+                        <li><a class="nav-link" href="courses.html">Services</a></li>
+                        <li><a class="nav-link active" href="interactive.html">Interactive</a></li>
+                        <li><a class="nav-link" href="contact.html">Contact</a></li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-accent-outline btn-contact">Contact Us</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero position-relative">
+            <div class="motion-layer" aria-hidden="true">
+                <span class="motion-emoji motion-long motion-spin motion-delay-2" style="top: 20%; left: 10%;">🌟</span>
+                <span class="motion-emoji motion-long motion-drift motion-delay-4" style="top: 25%; right: 12%;">✨</span>
+                <span class="motion-emoji motion-long motion-pulse motion-delay-6" style="bottom: 25%; left: 8%;">🎮</span>
+                <span class="motion-emoji motion-long motion-swing motion-delay-3" style="bottom: 20%; right: 10%;">🖱️</span>
+            </div>
+            <div class="r-container">
+                <h1 class="animate-on-scroll">Interactive Playground</h1>
+                <p class="animate-on-scroll delay-1">HTML5 elements &amp; modern CSS in action</p>
+            </div>
+        </section>
+
+        <!-- 1. details / summary -->
+        <section class="section content-section">
+            <div class="r-container">
+                <div class="section-head text-center animate-on-scroll">
+                    <h6 class="brush1 accent-color-2">Expand &amp; Collapse</h6>
+                    <h3><span class="accent-color fw-bold">&lt;details&gt;</span> &amp; <span class="accent-color fw-bold">&lt;summary&gt;</span></h3>
+                    <p>Native expandable content—no JavaScript. Styled with transitions and container queries.</p>
+                </div>
+                <div class="faq-list" style="max-width: 640px; margin: 0 auto;">
+                    <details class="playwize-details animate-on-scroll delay-1">
+                        <summary>What age group is Playwize for?</summary>
+                        <div class="details-content">
+                            <p style="margin: 0;">Playwize is designed for kids aged 3–12. Activities are grouped by age so every child finds something just right.</p>
+                        </div>
+                    </details>
+                    <details class="playwize-details animate-on-scroll delay-2">
+                        <summary>Do I need to sign up to try activities?</summary>
+                        <div class="details-content">
+                            <p style="margin: 0;">You can explore free samples without an account. Create a free account to save progress and unlock more activities.</p>
+                        </div>
+                    </details>
+                    <details class="playwize-details animate-on-scroll delay-3">
+                        <summary>How does the learning approach work?</summary>
+                        <div class="details-content">
+                            <p style="margin: 0;">We use play-based learning: games, experiments, and creative projects that build skills while kids have fun. No boring drills!</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. dialog -->
+        <section class="section" style="background: var(--accent-color-4);">
+            <div class="r-container">
+                <div class="section-head text-center animate-on-scroll">
+                    <h6 class="brush1 accent-color-2">Modal Popup</h6>
+                    <h3>Native <span class="accent-color fw-bold">&lt;dialog&gt;</span></h3>
+                    <p>Click the button to open a modal. Uses <code>&lt;dialog&gt;</code> with <code>::backdrop</code> and focus trapping.</p>
+                </div>
+                <p class="text-center animate-on-scroll delay-1">
+                    <button type="button" class="btn btn-accent btn-pill" id="openDialogBtn">
+                        <span>Open welcome dialog</span>
+                        <span class="icon-box"><span class="arrow">→</span></span>
+                    </button>
+                </p>
+            </div>
+        </section>
+
+        <dialog id="welcomeDialog" class="playwize-dialog" aria-labelledby="dialogTitle">
+            <div class="dialog-header">
+                <h3 id="dialogTitle">Welcome to Playwize</h3>
+                <button type="button" class="dialog-close" id="closeDialogBtn" aria-label="Close">×</button>
+            </div>
+            <div class="dialog-body">
+                <p>This is a native <strong>&lt;dialog&gt;</strong> element. It supports:</p>
+                <ul style="margin: 0.5rem 0 0 1.25rem;">
+                    <li><code>.showModal()</code> and <code>.close()</code></li>
+                    <li>Backdrop with <code>::backdrop</code> (blur + overlay)</li>
+                    <li>Focus trap and Escape to close</li>
+                </ul>
+                <p style="margin-top: 1rem;">No extra JS library needed.</p>
+            </div>
+        </dialog>
+
+        <!-- 3. Form: range, color, datalist -->
+        <section class="section content-section">
+            <div class="r-container">
+                <div class="section-head text-center animate-on-scroll">
+                    <h6 class="brush1 accent-color-2">Form Enhancements</h6>
+                    <h3><span class="accent-color fw-bold">Range</span>, <span class="accent-color fw-bold">Color</span> &amp; <span class="accent-color fw-bold">Datalist</span></h3>
+                    <p>HTML5 form controls styled with <code>accent-color</code> and transitions.</p>
+                </div>
+                <div class="interactive-card" style="max-width: 520px; margin: 0 auto; padding: 1.5rem; border-radius: 1rem;">
+                    <form id="playPrefs" class="animate-on-scroll delay-1">
+                        <div class="form-group">
+                            <label for="ageRange">Child's age (slider)</label>
+                            <div class="input-range-wrap">
+                                <input type="range" id="ageRange" name="age" min="3" max="12" value="7">
+                                <output id="ageOutput" for="ageRange">7</output> years
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="favColor">Pick a theme color</label>
+                            <div class="input-color-wrap">
+                                <input type="color" id="favColor" name="color" value="#704FE6">
+                                <span id="colorHex">#704FE6</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="coursePick">Choose a topic (datalist)</label>
+                            <input type="text" id="coursePick" name="topic" list="topics" placeholder="Type or select...">
+                            <datalist id="topics">
+                                <option value="Astronomy">
+                                <option value="Art & Drawing">
+                                <option value="Nature">
+                                <option value="Music & Singing">
+                                <option value="Building & Blocks">
+                                <option value="Museum & History">
+                            </datalist>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Scroll-snap strip -->
+        <section class="section" style="background: var(--accent-color-4);">
+            <div class="r-container">
+                <div class="section-head text-center animate-on-scroll">
+                    <h6 class="brush1 accent-color-2">Swipeable strip</h6>
+                    <h3>CSS <span class="accent-color fw-bold">scroll-snap</span></h3>
+                    <p>Swipe or drag horizontally. Each card snaps into place.</p>
+                </div>
+                <div class="scroll-snap-wrap animate-on-scroll delay-1">
+                    <article class="scroll-snap-item interactive-card" style="padding: 1.5rem;">
+                        <h4 style="margin-bottom: 0.5rem;">Learning Astronomy</h4>
+                        <p style="margin: 0; font-size: 14px;">Stars, planets, and space missions.</p>
+                    </article>
+                    <article class="scroll-snap-item interactive-card" style="padding: 1.5rem;">
+                        <h4 style="margin-bottom: 0.5rem;">Art &amp; Drawing</h4>
+                        <p style="margin: 0; font-size: 14px;">Creativity and fine motor skills.</p>
+                    </article>
+                    <article class="scroll-snap-item interactive-card" style="padding: 1.5rem;">
+                        <h4 style="margin-bottom: 0.5rem;">Exploring Nature</h4>
+                        <p style="margin: 0; font-size: 14px;">Outdoor discovery and science.</p>
+                    </article>
+                    <article class="scroll-snap-item interactive-card" style="padding: 1.5rem;">
+                        <h4 style="margin-bottom: 0.5rem;">Building Blocks</h4>
+                        <p style="margin: 0; font-size: 14px;">Logic, creativity, and spatial skills.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Canvas + SVG -->
+        <section class="section content-section">
+            <div class="r-container">
+                <div class="section-head text-center animate-on-scroll">
+                    <h6 class="brush1 accent-color-2">Graphics</h6>
+                    <h3><span class="accent-color fw-bold">&lt;canvas&gt;</span> &amp; <span class="accent-color fw-bold">&lt;svg&gt;</span></h3>
+                    <p>Dynamic graphics with HTML5 canvas and scalable vector graphics.</p>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; align-items: start;">
+                    <div class="interactive-card animate-on-scroll delay-1" style="padding: 1rem; text-align: center;">
+                        <p style="margin-bottom: 0.5rem; font-weight: 600;">Canvas: bouncing shape</p>
+                        <canvas id="bounceCanvas" width="260" height="160" style="display: block; margin: 0 auto; border-radius: 12px; background: var(--accent-color-4); max-width: 100%;"></canvas>
+                    </div>
+                    <div class="interactive-card animate-on-scroll delay-2" style="padding: 1rem; text-align: center;">
+                        <p style="margin-bottom: 0.5rem; font-weight: 600;">SVG: animated star</p>
+                        <svg id="starSvg" width="260" height="160" viewBox="0 0 260 160" style="display: block; margin: 0 auto; max-width: 100%;" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="starGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color: #FFB804;"/>
+                                    <stop offset="100%" style="stop-color: #FF854B;"/>
+                                </linearGradient>
+                            </defs>
+                            <polygon class="svg-star" points="130,20 142,60 182,60 152,88 162,128 130,108 98,128 108,88 78,60 118,60" fill="url(#starGrad)" stroke="#704FE6" stroke-width="2"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Video & Audio -->
+        <section class="section" style="background: var(--accent-color-4);">
+            <div class="r-container">
+                <div class="section-head text-center animate-on-scroll">
+                    <h6 class="brush1 accent-color-2">Media</h6>
+                    <h3><span class="accent-color fw-bold">&lt;video&gt;</span> &amp; <span class="accent-color fw-bold">&lt;audio&gt;</span></h3>
+                    <p>Native media elements with built-in controls. Optional poster and preload.</p>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; max-width: 900px; margin: 0 auto;">
+                    <div class="interactive-card animate-on-scroll delay-1" style="padding: 0; overflow: hidden; border-radius: 1rem;">
+                        <p style="padding: 1rem 1rem 0; margin: 0; font-weight: 600;">Video (placeholder)</p>
+                        <video controls width="100%" style="display: block;" poster="Playwize - Kids Education HTML Template Preview - ThemeForest_files/Asset2.png" preload="metadata">
+                            <source src="#" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <p style="padding: 0.5rem 1rem 1rem; margin: 0; font-size: 14px; color: var(--text-color-2);">Use a real video URL to play. Controls: play, volume, fullscreen.</p>
+                    </div>
+                    <div class="interactive-card animate-on-scroll delay-2" style="padding: 1rem;">
+                        <p style="margin-bottom: 0.5rem; font-weight: 600;">Audio (placeholder)</p>
+                        <audio controls preload="none" style="width: 100%;">
+                            <source src="#" type="audio/mpeg">
+                            Your browser does not support the audio tag.
+                        </audio>
+                        <p style="margin-top: 0.5rem; font-size: 14px; color: var(--text-color-2);">Add an audio file URL to hear sound. Native controls.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. :has() card demo -->
+        <section class="section content-section">
+            <div class="r-container">
+                <div class="section-head text-center animate-on-scroll">
+                    <h6 class="brush1 accent-color-2">Parent selector</h6>
+                    <h3>CSS <span class="accent-color fw-bold">:has()</span></h3>
+                    <p>Cards react when a child link or button is hovered or focused.</p>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;">
+                    <div class="interactive-card animate-on-scroll delay-1" style="padding: 1.5rem;">
+                        <h5 style="margin-bottom: 0.5rem;">Card with link</h5>
+                        <p style="margin: 0 0 1rem; font-size: 14px;">Hover or focus the link—the whole card lifts.</p>
+                        <a href="courses.html" class="read-more">Go to courses →</a>
+                    </div>
+                    <div class="interactive-card animate-on-scroll delay-2" style="padding: 1.5rem;">
+                        <h5 style="margin-bottom: 0.5rem;">Card with button</h5>
+                        <p style="margin: 0 0 1rem; font-size: 14px;">Hover the button—card gets a shadow.</p>
+                        <button type="button" class="btn btn-accent btn-pill" style="margin: 0;">Try it</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="site-footer">
+            <div class="r-container">
+                <div class="footer-inner">
+                    <a href="index.html" class="footer-logo">
+                        <img src="Playwize - Kids Education HTML Template Preview - ThemeForest_files/logo.png" alt="Playwize" class="img-fluid">
+                    </a>
+                    <p class="footer-text">Fun learning for curious kids. We help children grow through play and discovery.</p>
+                    <div class="footer-bottom">
+                        <p>&copy; Playwize - Kids Education. All rights reserved.</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script src="js/animations.js"></script>
+    <script>
+        (function () {
+            var dialog = document.getElementById('welcomeDialog');
+            var openBtn = document.getElementById('openDialogBtn');
+            var closeBtn = document.getElementById('closeDialogBtn');
+            if (dialog && openBtn) openBtn.addEventListener('click', function () { dialog.showModal(); });
+            if (dialog && closeBtn) closeBtn.addEventListener('click', function () { dialog.close(); });
+
+            var ageRange = document.getElementById('ageRange');
+            var ageOutput = document.getElementById('ageOutput');
+            if (ageRange && ageOutput) {
+                ageRange.addEventListener('input', function () { ageOutput.value = ageRange.value; });
+            }
+
+            var favColor = document.getElementById('favColor');
+            var colorHex = document.getElementById('colorHex');
+            if (favColor && colorHex) {
+                favColor.addEventListener('input', function () { colorHex.textContent = favColor.value; });
+            }
+
+            var canvas = document.getElementById('bounceCanvas');
+            if (canvas) {
+                var ctx = canvas.getContext('2d');
+                var x = 40, y = 40, dx = 2, dy = 2, r = 25;
+                function draw() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    ctx.beginPath();
+                    ctx.arc(x, y, r, 0, Math.PI * 2);
+                    ctx.fillStyle = '#704FE6';
+                    ctx.fill();
+                    ctx.strokeStyle = '#FFB804';
+                    ctx.lineWidth = 3;
+                    ctx.stroke();
+                    x += dx; y += dy;
+                    if (x + r > canvas.width || x - r < 0) dx = -dx;
+                    if (y + r > canvas.height || y - r < 0) dy = -dy;
+                    requestAnimationFrame(draw);
+                }
+                draw();
+            }
+        })();
+    </script>
+</body>
+</html>
