@@ -19,6 +19,11 @@
     --font-2: "Bubblegum Sans", cursive;
     --font-3: "Nunito", -apple-system, BlinkMacSystemFont, sans-serif;
     --r-container: 1200px;
+    /* Fantastic motion: wonderful easing & duration */
+    --motion-wonderful: 0.5s cubic-bezier(0.34, 1.2, 0.64, 1);
+    --motion-smooth: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    --motion-elastic: 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --motion-bounce: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 /* ========== Modern interactive design (HTML5 + CSS) ========== */
@@ -29,10 +34,21 @@ html {
     html { scroll-behavior: auto; }
 }
 
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+    /* Flow: every element transitions smoothly (no leak) */
+    transition-property: transform, opacity, box-shadow, filter, color, background-color, background, border-color, fill, stroke;
+    transition-duration: 0.4s;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Elements that need no transition (inputs type text stay snappy for cursor) */
+input:not([type="range"]):not([type="color"]):not([type="checkbox"]):not([type="radio"]),
+textarea {
+    transition-property: transform, opacity, box-shadow, border-color, background-color;
 }
 
 /* accent-color for native form controls (range, color, checkbox, etc.) */
@@ -64,6 +80,8 @@ body {
     color: var(--text-color);
     background-color: var(--primary);
     line-height: 1.5;
+    animation: fantastic-reveal 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    animation-fill-mode: both;
 }
 
 img {
@@ -784,15 +802,15 @@ p { font-size: 16px; font-family: var(--font-3); color: var(--text-color-2); }
     .motion-long { animation-duration: 0.01ms !important; animation-delay: 0s !important; }
 }
 
-/* Scroll-triggered: initial state (before in-view) */
+/* Scroll-triggered: fantastic reveal (wonderful easing) */
 .animate-on-scroll {
     opacity: 0;
     transform: translateY(24px);
-    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 0.7s var(--motion-smooth), transform 0.7s var(--motion-smooth);
 }
 .animate-on-scroll.animate-scale {
     transform: translateY(0) scale(0.95);
-    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 0.7s var(--motion-smooth), transform 0.7s var(--motion-smooth);
 }
 .animate-on-scroll.is-visible {
     opacity: 1;
@@ -1317,4 +1335,220 @@ code {
 .svg-star {
     transform-origin: 130px 74px;
     animation: playwize-star-spin 8s linear infinite;
+}
+
+/* ========== Fantastic motion for ALL elements ========== */
+@keyframes fantastic-enter {
+    from { opacity: 0; transform: translateY(20px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes fantastic-reveal {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fantastic-shine {
+    0% { filter: brightness(1); }
+    50% { filter: brightness(1.08); }
+    100% { filter: brightness(1); }
+}
+@keyframes fantastic-float-subtle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+@keyframes fantastic-glow-soft {
+    0%, 100% { box-shadow: 0 4px 20px rgba(112, 79, 230, 0.15); }
+    50% { box-shadow: 0 8px 32px rgba(112, 79, 230, 0.25); }
+}
+
+/* Global wonderful transitions: every element animates smoothly */
+a, button, .btn, .nav-link, .read-more,
+.site-header, .navbar, .logo, .nav-toggle,
+.section, .banner, .banner-content,
+h1, h2, h3, h4, h5, h6, p,
+.activity-card, .team-card, .why-card, .course-card, .interactive-card,
+.about-image img, .about-content, .section-head,
+.footer-logo, .footer-text, .footer-bottom,
+.check-list li, .form-group label, .form-group input, .form-group textarea,
+.dropdown-menu, .playwize-details summary, .playwize-dialog,
+.counter-item, .scroll-snap-item, .float-dot {
+    transition: transform var(--motion-smooth), opacity var(--motion-smooth),
+                color 0.25s ease, background 0.25s ease, border-color 0.25s ease,
+                box-shadow var(--motion-smooth), filter 0.3s ease;
+}
+
+/* Headings: wonderful hover & focus */
+h1, h2, h3, h4, h5, h6 {
+    transition: transform var(--motion-smooth), opacity var(--motion-smooth),
+                color 0.25s ease, letter-spacing 0.3s ease, filter 0.3s ease;
+}
+h1:hover, h2:hover, h3:hover { transform: scale(1.01); }
+h4:hover, h5:hover, h6:hover { transform: translateY(-2px); }
+
+/* Paragraphs & text: gentle reveal feel */
+p {
+    transition: transform var(--motion-smooth), opacity var(--motion-smooth), color 0.25s ease;
+}
+.banner-desc, .section-head p {
+    transition: transform var(--motion-smooth), opacity var(--motion-smooth);
+}
+
+/* Links: fantastic hover lift + color */
+a:not(.btn):hover {
+    transform: translateY(-1px);
+}
+.read-more:hover { transform: translateX(6px) translateY(-1px); }
+
+/* Buttons: elastic press & wonderful hover */
+.btn {
+    transition: transform var(--motion-bounce), box-shadow var(--motion-smooth),
+                background 0.3s ease, color 0.25s ease;
+}
+.btn:hover { transform: translateY(-3px); }
+.btn:active { transform: translateY(0) scale(0.98); }
+
+/* Header: smooth slide & shadow */
+.site-header {
+    transition: transform 0.35s ease, box-shadow 0.4s ease, background 0.3s ease;
+}
+.nav-link {
+    transition: transform var(--motion-smooth), color 0.25s ease, opacity 0.25s ease;
+}
+.nav-link:hover { transform: translateY(-2px); }
+.logo { transition: transform var(--motion-bounce), opacity var(--motion-smooth); }
+.logo:hover { transform: scale(1.05); }
+
+/* Cards: wonderful lift + glow on hover */
+.activity-card, .team-card, .why-card, .course-card {
+    transition: transform var(--motion-bounce), box-shadow var(--motion-smooth),
+                opacity var(--motion-smooth), filter 0.3s ease;
+}
+.activity-card:hover, .team-card:hover, .why-card:hover, .course-card:hover {
+    box-shadow: 0 24px 48px rgba(112, 79, 230, 0.18);
+}
+
+/* Card images: subtle zoom on card hover */
+.activity-card img, .team-card img, .course-card img {
+    transition: transform var(--motion-smooth), filter 0.35s ease;
+}
+.activity-card:hover img, .team-card:hover img, .course-card:hover img {
+    transform: scale(1.03);
+}
+
+/* Section: gentle background transition */
+.section {
+    transition: background 0.5s ease, padding 0.4s ease;
+}
+
+/* Banner content: fantastic entrance feel */
+.banner-content h6, .banner-content h1, .banner-content .banner-desc, .banner-actions {
+    transition: transform var(--motion-smooth), opacity var(--motion-smooth);
+}
+
+/* About image: wonderful hover */
+.about-image img {
+    transition: transform var(--motion-smooth), box-shadow var(--motion-smooth), filter 0.35s ease;
+}
+.about-image:hover img {
+    transform: scale(1.02);
+    box-shadow: 0 20px 40px rgba(112, 79, 230, 0.15);
+}
+
+/* Counter: smooth number transition */
+.counter-item {
+    transition: transform var(--motion-smooth), opacity var(--motion-smooth), color 0.25s ease;
+}
+.counter-item:hover { transform: translateY(-4px) scale(1.02); }
+
+/* Why card numbers: fantastic pop */
+.why-num {
+    transition: transform var(--motion-bounce), box-shadow 0.3s ease;
+}
+.why-card:hover .why-num { transform: scale(1.1); }
+
+/* Footer: wonderful hover */
+.footer-logo, .footer-text {
+    transition: transform var(--motion-smooth), opacity var(--motion-smooth);
+}
+.footer-logo:hover { transform: scale(1.05) translateY(-2px); }
+
+/* Form: fantastic focus */
+.form-group input, .form-group textarea {
+    transition: transform var(--motion-smooth), border-color 0.25s ease, box-shadow 0.3s ease;
+}
+.form-group input:focus, .form-group textarea:focus {
+    transform: scale(1.01);
+}
+
+/* Details summary: wonderful open */
+.playwize-details summary {
+    transition: transform var(--motion-smooth), background 0.3s ease, color 0.25s ease;
+}
+.playwize-details[open] summary { transform: translateY(0); }
+
+/* Scroll-snap items: fantastic hover */
+.scroll-snap-item {
+    transition: transform var(--motion-bounce), box-shadow var(--motion-smooth), opacity var(--motion-smooth);
+}
+.scroll-snap-item:hover { transform: translateY(-6px) scale(1.02); }
+
+/* Page hero: wonderful title motion */
+.page-hero h1, .page-hero p {
+    transition: transform var(--motion-smooth), opacity var(--motion-smooth);
+}
+.page-hero h1:hover { transform: scale(1.03); }
+
+/* Brush label: subtle shine */
+.brush1 {
+    transition: transform var(--motion-smooth), opacity 0.3s ease, filter 0.35s ease;
+}
+.brush1:hover { filter: brightness(1.1); }
+
+/* Flow: lists and structural elements (no leak) */
+ul, ol, li, div, span, .navbar-nav li, .dropdown-menu li,
+.card-body, .team-title, .footer-inner, .details-content,
+.banner-actions, .customer-badges, .customer-avatars, .icon-box,
+.badge-num, .testimonial-name, .activities-grid, .about-grid,
+.team-grid, .counter-grid, .why-grid, .section-head,
+.r-container, .footer-bottom, .dialog-body, .dialog-header {
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                color 0.25s ease, background 0.35s ease, border-color 0.25s ease,
+                filter 0.35s ease;
+}
+/* Flow: images and media */
+img, video, canvas, svg {
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, filter 0.35s ease;
+}
+
+/* Subtle continuous flow: whole page breathes (very gentle) */
+@keyframes flow-breathe {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.997; transform: scale(1.0002); }
+}
+main {
+    animation: flow-breathe 12s ease-in-out infinite;
+}
+
+/* Reduce motion: keep layout, minimize animation */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after,
+    main *, main *::before, main *::after {
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+    }
+    body { animation: none; }
+    main { animation: none; }
+    a, button, .btn, .nav-link, .read-more, .site-header, .navbar, .logo,
+    .section, .banner, .banner-content, h1, h2, h3, h4, h5, h6, p,
+    .activity-card, .team-card, .why-card, .course-card, .about-image img,
+    .footer-logo, .footer-text, .counter-item, .why-num, .form-group input,
+    .form-group textarea, .scroll-snap-item, .playwize-details summary {
+        transition-duration: 0.01ms !important;
+    }
+    h1:hover, h2:hover, h3:hover, h4:hover, h5:hover, h6:hover,
+    .btn:hover, .logo:hover, .activity-card:hover img, .footer-logo:hover,
+    .counter-item:hover, .scroll-snap-item:hover, .page-hero h1:hover {
+        transform: none !important;
+    }
 }
